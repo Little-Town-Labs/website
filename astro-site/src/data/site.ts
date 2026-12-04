@@ -210,6 +210,7 @@ export const about = {
     'M.S. in Information Technology, Information Security',
     'NIST AI RMF certified',
     'SAFe 6 POPM and SSM, SAFe AI certified',
+    'Harvey certified: AI for Legal Basics and AI Analysis for Legal Workflows',
   ],
 };
 
