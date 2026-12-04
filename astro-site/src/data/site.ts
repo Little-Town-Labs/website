@@ -208,6 +208,7 @@ export const about = {
   body: 'Gary has spent more than 25 years in financial services data and analytics, one of the most regulated data environments there is. He founded Little Town Labs to bring that same discipline to healthcare and legal organizations adopting AI.',
   credentials: [
     'M.S. in Information Technology, Information Security',
+    'Master of Business Administration (M.B.A.)',
     'NIST AI RMF certified',
     'SAFe 6 POPM and SSM, SAFe AI certified',
     'Harvey certified: AI for Legal Basics and AI Analysis for Legal Workflows',
