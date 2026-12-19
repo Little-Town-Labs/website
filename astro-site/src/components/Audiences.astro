@@ -1,38 +1,19 @@
 ---
-import { audiences, audiencesIntro } from '../data/site';
+import { questions } from '../data/site';
 ---
 
-<section id="audiences" class="section">
-  <div class="container wrap">
-    <div class="intro">
-      <p class="eyebrow">{audiencesIntro.eyebrow}</p>
-      <h2 class="h2">{audiencesIntro.title}</h2>
-    </div>
-    <div class="grid">
-      {audiences.map((a) => (
-        <article class="card">
-          <h3>{a.title}</h3>
-          <p>{a.body}</p>
-          <a class="more" href={a.link.href}>{a.link.label} <span aria-hidden="true">→</span></a>
-        </article>
-      ))}
-    </div>
+<section class="wrap pad" id="questions">
+  <small>Where to start</small>
+  <h2>Four questions every business should ask</h2>
+  <div class="grid" id="audiences">
+    {questions.map((q) => (
+      <article>
+        <svg aria-hidden="true" class="ico" viewBox="0 0 24 24">
+          <path d={q.path} />
+        </svg>
+        <h3>{q.title}</h3>
+        <p>{q.body}</p>
+      </article>
+    ))}
   </div>
 </section>
-
-<style>
-  .section { padding-bottom: 32px; }
-  .wrap { display: flex; flex-direction: column; gap: 40px; }
-  .intro { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  article { display: flex; flex-direction: column; gap: 14px; }
-  h3 { font-size: 24px; }
-  article p { color: var(--text-muted); }
-  .more { margin-top: auto; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-  .more:hover { text-decoration: underline; }
-</style>

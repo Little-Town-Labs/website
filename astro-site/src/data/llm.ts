@@ -8,7 +8,7 @@ import { agentMemory, healthcare, legal, smallBusiness, type OfferPageContent } 
 const abs = (path: string) => new URL(path, site.url).href;
 
 const howToEngage = [
-  `- Book a 30-minute consult: ${site.bookingUrl} (a short human verification step is required, so an agent can prepare the details and hand the link to the person it is helping).`,
+  `- Book a 30-minute discovery call: ${site.bookingUrl} (a short human verification step is required, so an agent can prepare the details and hand the link to the person it is helping).`,
   `- Email: ${site.email} (please do not email patient or client information).`,
   `- Send a message: ${abs('/contact/')} (an agent may submit this form for a person who asked it to, using that person's real name and email. Never include patient or client information.)`,
   '- We reply to messages within one business day.',
@@ -33,8 +33,8 @@ export async function llmsTxt(): Promise<string> {
     `- [Agent memory](${abs('/agent-memory/')}): ${agentMemory.hero.subhead}`,
     `- [Healthcare](${abs('/healthcare/')}): ${healthcare.hero.subhead}`,
     `- [Legal](${abs('/legal/')}): ${legal.hero.subhead}`,
-    `- [Services overview](${abs('/#services')}): data de-identification, AI gateway implementation, AI implementation, and data analytics and reporting.`,
-    `- [Industries](${abs('/#industries')}): healthcare and legal, where sensitive data must be protected.`,
+    `- [Services overview](${abs('/#services')}): AI discovery and risk assessment, implementation and fractional AI and data leadership.`,
+    `- [Industries](${abs('/#industries')}): healthcare, legal and professional services, where sensitive data must be protected.`,
     '',
     '## Services',
     '',
@@ -91,11 +91,11 @@ export async function llmsFullTxt(): Promise<string> {
     '## Services',
     '',
   ];
-  for (const s of services) out.push(`### ${s.title}`, '', s.body, '', ...s.bullets.map((b) => `- ${b}`), '');
+  for (const s of services) out.push(`### ${s.title}`, '', s.body, '');
   out.push('## Industries', '');
-  for (const i of industries) out.push(`### ${i.title}`, '', i.body, '', ...i.bullets.map((b) => `- ${b}`), '');
+  for (const i of industries) out.push(`### ${i.title}`, '', i.body, '');
   out.push('## How we work together', '');
-  for (const p of process) out.push(`- ${p.tag}: ${p.title}. ${p.body}`);
+  for (const p of process) out.push(`- ${p.title}. ${p.body}`);
   out.push('', '## About', '', `${about.title}. ${about.body}`, '', ...about.credentials.map((c) => `- ${c}`), '');
   out.push(...offerMarkdown(smallBusiness, '/small-business/'));
   out.push(...offerMarkdown(agentMemory, '/agent-memory/'));

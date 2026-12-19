@@ -1,0 +1,38 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="steps" id="insights">
+  <div class="wrap pad split">
+    <div>
+      <small>Insights</small>
+      <h2>AI governance in practice</h2>
+      <p>
+        Follow Little Town Labs on X for practical ways to review AI tools, protect client information and
+        measure time saved.
+      </p>
+      <a class="link" href={`https://x.com/${site.xHandle}`}>
+        Follow @{site.xHandle} on X
+      </a>
+    </div>
+    <div id="benchmarks">
+      <details open>
+        <summary>What does a personal login tell us?</summary>
+        <p>
+          It gives you a reason to ask how a tool is used. Check the workflow and the information staff enter
+          before concluding that sensitive data was shared.
+        </p>
+      </details>
+      <details>
+        <summary>How do you test data protection?</summary>
+        <p>
+          Use synthetic examples with known identifiers. Check what the tool misses and how often it removes
+          useful information.
+        </p>
+        <a class="link" href="/benchmarks/">
+          Read the benchmark report
+        </a>
+      </details>
+    </div>
+  </div>
+</section>

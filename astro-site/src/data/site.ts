@@ -4,183 +4,104 @@
 export const site = {
   name: 'Little Town Labs',
   url: 'https://littletownlabs.com',
-  title: 'Little Town Labs | Safe AI for Small Business, Healthcare, and Legal',
+  title: 'Little Town Labs | AI Governance & Data Leadership',
   description:
-    'We help small businesses, clinics, law firms, and growing companies put AI to work safely, with data protection, AI gateways, and agent memory.',
+    'We help small and midsized businesses see where AI is being used, protect sensitive information and decide where AI can save their teams time.',
+  xHandle: 'littletownlabs',
   partnerUrl: 'https://timelesstechs.com/',
   bookingUrl: 'https://book.littletownlabs.com/',
   email: 'hello@littletownlabs.com',
-  tagline: 'De-identification, analytics, AI gateways, and AI implementation for regulated industries.',
+  tagline: 'AI governance and fractional data leadership for businesses handling sensitive information.',
   serviceArea: 'We work with companies and organizations in the United States.',
 };
 
 export const nav = [
+  { label: 'AI Assessment', href: '/#assessment' },
   { label: 'Services', href: '/#services' },
   { label: 'Industries', href: '/#industries' },
-  { label: 'Benchmarks', href: '/#benchmarks' },
-  { label: 'Small business', href: '/small-business' },
-  { label: 'Agent memory', href: '/agent-memory' },
+  { label: 'Insights', href: '/#insights' },
   { label: 'About', href: '/#about' },
 ];
 
-export type Segment = { t: string; pii?: boolean; masked?: boolean };
-
-export const hero = {
-  eyebrow: 'AI implementation // Data protection // Agent memory',
-  title: 'Put AI to work in your business. Without putting your data at risk.',
-  subhead:
-    'We help small teams, clinics, law firms, and growing companies put AI to work in ways that save real time, protect sensitive information, and stay under your control.',
-  primaryCta: { label: 'Book a consult', href: site.bookingUrl },
-  secondaryCta: { label: 'See how we help', href: '#audiences' },
-  promptIn: [
-    { t: 'Summarize the visit for ' },
-    { t: 'Maria Lopez', pii: true },
-    { t: ', DOB ' },
-    { t: '03/14/1961', pii: true },
-    { t: ', MRN ' },
-    { t: '00482913', pii: true },
-  ] as Segment[],
-  gatewayOut: [
-    { t: 'Summarize the visit for ' },
-    { t: '[PATIENT_1]', masked: true },
-    { t: ', DOB ' },
-    { t: '[DATE_1]', masked: true },
-    { t: ', MRN ' },
-    { t: '[ID_1]', masked: true },
-  ] as Segment[],
-  demoNote: '3 identifiers masked before the model saw them',
-};
-
-export const audiencesIntro = { eyebrow: 'Who we help', title: 'Find the right place to start' };
-
-export const audiences = [
+export const questions = [
   {
-    title: 'Small business',
-    body: 'AI that saves your team hours, set up safely. We configure the tools, build the workflows, and keep them tuned.',
-    link: { label: 'See how we help small teams', href: '/small-business' },
+    path: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    title: 'Which AI tools are in use?',
+    body: 'Check for apps, browser extensions and personal accounts outside the approved list.',
   },
   {
-    title: 'Healthcare and legal',
-    body: 'Use AI on sensitive data without exposing it. De-identification, governed AI gateways, and safe rollouts for regulated work.',
-    link: { label: 'See our regulated-industry work', href: '/#industries' },
+    path: 'M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6',
+    title: 'Where does sensitive data go?',
+    body: 'Trace how staff handle customer records, financial details and confidential documents.',
   },
   {
-    title: 'Companies adding AI',
-    body: 'A shared memory your agents can use and your company owns, running in your own environment.',
-    link: { label: 'See agent memory', href: '/agent-memory' },
+    path: 'M3 6h8m4 0h6M3 18h2m4 0h12M11 4h4v4h-4zM5 16h4v4H5z',
+    title: 'Who sets the rules?',
+    body: 'Give staff a clear way to request a new tool and know who can approve it.',
+  },
+  {
+    path: 'M3 3v18h18M7 15l5-5 3 3 6-8m-6 0h6v6',
+    title: 'Is AI worth the cost?',
+    body: 'Compare time saved, rework and spending before expanding a promising use case.',
   },
 ];
 
-export type IconName = 'shield' | 'gateway' | 'ai' | 'chart';
-
-export const servicesIntro = {
-  eyebrow: 'What we do',
-  title: 'Turn sensitive data into insight, and keep it protected wherever AI touches it.',
-};
-
-export const services: { icon: IconName; title: string; body: string; bullets: string[] }[] = [
+export const process = [
   {
-    icon: 'shield',
-    title: 'Data De-identification',
-    body: 'Remove PHI and confidential client details from structured, semi-structured, and unstructured data so it can feed reporting, analytics, and AI.',
-    bullets: [
-      'Validation audits of your current process',
-      'Pipelines built on Presidio and Philter',
-      'Deploy in your environment or ours (Azure)',
-      'Ongoing managed service',
-    ],
+    title: 'Discover',
+    body: 'Document the tools and accounts in scope using staff interviews and authorized records.',
   },
   {
-    icon: 'gateway',
-    title: 'AI Gateway Implementation',
-    body: 'Put a single, governed front door in front of every model your teams use, with PII guardrails, access control, logging, and cost tracking. Vendor-neutral, on the platform that fits you.',
-    bullets: [
-      'LiteLLM proxy deployment and configuration',
-      'Kong AI Gateway setup and policy design',
-      'Portkey / Prisma AIRS AI Gateway implementation',
-      'Prompt redaction before data leaves your network',
-      'Grafana monitoring for usage, cost, and audit trails',
-    ],
+    title: 'Assess',
+    body: 'Trace sensitive fields and establish how long the work takes and where mistakes occur.',
   },
   {
-    icon: 'ai',
-    title: 'AI Implementation',
-    body: 'Roll out AI assistants and agents to real teams, with use cases, safeguards, test plans, and training built around how your people actually work.',
-    bullets: [
-      'Use case discovery and pilot design',
-      'Safeguards for document systems and practice tools',
-      'Self-hosted agent memory and knowledge bases (OpenViking)',
-      'Governance aligned to the NIST AI RMF',
-      'Staff training and adoption support',
-    ],
+    title: 'Govern',
+    body: 'Agree on approved uses, who can make exceptions and which safeguards IT should apply.',
   },
   {
-    icon: 'chart',
-    title: 'Data Analytics and Reporting',
-    body: 'Turn operational data into reporting leaders trust, from modern data platforms and BI dashboards to privacy-safe HTML reports built on de-identified snapshots, with no live connection to your source systems.',
-    bullets: [
-      'Azure data platform design and build',
-      'Power BI and Grafana dashboards and data models',
-      'Privacy-safe HTML reporting (Observable Framework, Evidence, Quarto)',
-      'Data quality, cleansing, and validation',
-      'Process improvement analysis',
-    ],
+    title: 'Enable',
+    body: 'Try a better workflow with approved data and compare results with the original process.',
+  },
+  {
+    title: 'Advise',
+    body: 'Review new findings, costs and decisions each month when ongoing support makes sense.',
   },
 ];
 
-export const protection = {
-  title: 'Protection at rest and in flight',
-  body: 'De-identification secures the data you store and analyze. The AI gateway secures what your people send to models. Together they close the gap most organizations leave open.',
-  rows: [
-    { label: 'At rest', steps: ['EHR / case files', 'De-identification pipeline', 'Dashboards and HTML reports'], highlight: 'ink' },
-    { label: 'In flight', steps: ['Staff and apps', 'AI gateway with PII guardrails', 'Claude, OpenAI, Azure, others'], highlight: 'accent' },
-  ] as { label: string; steps: string[]; highlight: 'ink' | 'accent' }[],
-};
-
-export const industriesIntro = { eyebrow: 'Who we serve', title: 'Built for regulated work' };
+export const services = [
+  {
+    tag: '01 / Discover',
+    title: 'AI risk assessment',
+    body: 'Make an informed decision about a specific workflow. Take the findings back to your team or work with us on the next step.',
+  },
+  {
+    tag: '02 / Implement',
+    title: 'Governance and delivery',
+    body: 'Set acceptable-use rules, put safeguards in place with IT and train staff. Run a small pilot with clear success measures and a handoff plan.',
+  },
+  {
+    tag: '03 / Lead',
+    title: 'Fractional AI and data leadership',
+    body: 'Bring Gary into monthly decisions about AI tools, exceptions and spending. Expand into vendor oversight, reporting and data quality as your needs grow.',
+  },
+];
 
 export const industries = [
   {
     title: 'Healthcare',
-    body: 'Clinics, health systems, and health tech teams that need patient data for analytics and AI without putting PHI at risk.',
-    bullets: [
-      'HIPAA Safe Harbor and Expert Determination support',
-      'EHR data (including eClinicalWorks) to Azure and Power BI',
-      'Clinical note de-identification',
-      'We sign BAAs',
-    ],
-    link: { label: 'Healthcare services', href: '/healthcare' },
+    body: 'Review how practice staff prepare reports and decide which patient details must stay out of AI tools.',
+    href: '/healthcare/',
   },
   {
-    title: 'Legal',
-    body: 'Law firms adopting AI that must protect privilege, client confidentiality, and sensitive case material.',
-    bullets: [
-      'Safe AI rollouts inside document management systems',
-      'Redaction for discovery and protective orders',
-      'Guardrails on what leaves the firm',
-      'Practice management integrations',
-    ],
-    link: { label: 'Legal services', href: '/legal' },
-  },
-];
-
-export const processTitle = 'How we work together';
-
-export const process = [
-  {
-    tag: '01 // Validate',
-    title: 'De-identification audit',
-    body: 'We test your current process against synthetic data with known PHI and show you exactly what leaks and what gets over-redacted.',
+    title: 'Law firms',
+    body: 'Set clear rules for summarizing documents and handling confidential case material.',
+    href: '/legal/',
   },
   {
-    tag: '02 // Implement',
-    title: 'Build and deploy',
-    body: 'Pipelines, gateways, and AI tooling deployed in your environment, tested, documented, and handed over.',
-  },
-  {
-    tag: '03 // Manage',
-    title: 'Managed service',
-    body: 'We monitor, tune, and re-validate over time so protection keeps pace with new data and new models.',
+    title: 'Professional services',
+    body: 'Help staff prepare proposals and client updates using approved tools and accounts.',
+    href: '/small-business/',
   },
 ];
 
@@ -203,9 +124,7 @@ export const benchmarks = {
 export const about = {
   eyebrow: 'About',
   title: 'Gary Brown, Founder',
-  photo: '/images/gary-profile.jpg',
-  photoAlt: 'Portrait of Gary Brown, founder of Little Town Labs',
-  body: 'Gary has spent more than 25 years in financial services data and analytics, one of the most regulated data environments there is. He founded Little Town Labs to bring that same discipline to healthcare and legal organizations adopting AI.',
+  body: 'Gary brings more than 25 years in financial services data and analytics to Little Town Labs. He works directly with business leaders and their IT teams to decide what to approve, what to protect and how to measure results.',
   credentials: [
     'M.S. in Information Technology, Information Security',
     'Master of Business Administration (M.B.A.)',
