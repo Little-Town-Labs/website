@@ -23,9 +23,11 @@ export const organization = {
     name: 'Gary Brown',
     jobTitle: 'Founder',
     description: about.body,
-    image: abs(about.photo),
   },
+  sameAs: [`https://x.com/${site.xHandle}`],
   knowsAbout: [
+    'AI governance',
+    'Fractional AI and data leadership',
     'AI implementation for small business',
     'Data de-identification',
     'HIPAA Safe Harbor and Expert Determination',

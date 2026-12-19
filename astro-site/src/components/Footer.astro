@@ -11,6 +11,7 @@ const hasBlog = (await getPosts()).length > 0;
       <div class="name">LITTLE TOWN LABS</div>
       <p>{site.tagline}</p>
       <p>{site.serviceArea}</p>
+      <p><a href={`https://x.com/${site.xHandle}`}>Follow @{site.xHandle} on X ↗</a></p>
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
     <nav class="more" aria-label="Footer">

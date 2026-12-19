@@ -1,72 +1,103 @@
 ---
-import { hero } from '../data/site';
+import { site } from '../data/site';
+const trend =
+  'M27 87 L42 81 56 83 71 68 85 73 100 65 115 77 129 73 144 53 158 58 173 48 187 54 202 66 216 60 231 63 245 49 260 54 274 45 289 35 304 39 318 48 333 43 347 46 362 31 376 24 391 32 405 35 420 24 434 29 449 19';
 ---
 
-<section id="top" class="hero on-dark">
-  <div class="container grid">
-    <div class="copy">
-      <p class="eyebrow">{hero.eyebrow}</p>
-      <h1>{hero.title}</h1>
-      <p class="sub">{hero.subhead}</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
-        <a class="btn btn-secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+<section class="hero night" id="top">
+  <svg
+    class="wave"
+    viewBox="0 0 1440 650"
+    preserveAspectRatio="none"
+    fill="none"
+    stroke="#5ce0d3"
+    stroke-width=".85"
+    opacity=".21"
+    aria-hidden="true"
+  >
+    {Array.from({ length: 55 }, (_, i) => (
+      <path
+        d={`M-20 ${525 + i * 3} C400 ${390 + 7 * i} 540 ${820 - i * 3} 890 ${488 - i * 2} S1270 ${110 + i * 6} 1500 ${150 + i * 7}`}
+      />
+    ))}
+  </svg>
+  <div class="wrap split">
+    <div>
+      <small>AI Governance &amp; Data Leadership</small>
+      <h1>
+        Do you know how your business is <span>using AI?</span>
+      </h1>
+      <p>{site.description}</p>
+      <div class="actions">
+        <a class="book" href={site.bookingUrl}>
+          Book a Discovery Call
+        </a>
+        <a class="link" href="#assessment">
+          Explore the Assessment
+        </a>
       </div>
     </div>
-
-    <figure class="demo" aria-label="Example of prompt redaction">
-      <div class="label">What your staff type</div>
-      <div class="line">
-        {hero.promptIn.map((s) => (s.pii ? <span class="tok pii">{s.t}</span> : s.t))}
+    <div class="report">
+      <div class="row">
+        <b>AI governance overview</b>
+        <span class="badge">Sample report</span>
       </div>
-      <div class="rule"></div>
-      <div class="label">What the AI receives</div>
-      <div class="line">
-        {hero.gatewayOut.map((s) => (s.masked ? <span class="tok masked">{s.t}</span> : s.t))}
+      <div class="stats">
+        <div>
+          <strong>24</strong>AI tools observed
+        </div>
+        <div>
+          <strong>8</strong>Unapproved tools
+        </div>
+        <div>
+          <strong>12</strong>Personal accounts
+        </div>
       </div>
-      <div class="note">{hero.demoNote}</div>
-    </figure>
+      <div class="row">
+        Daily active AI users <span class="dim">Last 30 days</span>
+      </div>
+      <svg
+        class="chart"
+        viewBox="0 0 460 141"
+        role="img"
+        aria-label="Illustrative daily use increases from 7 to 26 users"
+      >
+        <defs>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#64e6d0" stop-opacity=".4" />
+            <stop offset="1" stop-color="#64e6d0" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M27 7H450M27 42H450M27 77H450M27 112H450" stroke="#395165" stroke-dasharray="3 4" />
+        <g fill="#acbecd" font-size="11">
+          <text y="11">30</text>
+          <text y="46">20</text>
+          <text y="81">10</text>
+          <text y="115">0</text>
+          <text x="26" y="134">
+            Day 1
+          </text>
+          <text x="144" y="134">
+            Day 10
+          </text>
+          <text x="288" y="134">
+            Day 20
+          </text>
+          <text x="417" y="134">
+            Day 30
+          </text>
+        </g>
+        <path fill="url(#fill)" d={trend + ' V112 H27 Z'} />
+        <path d={trend} fill="none" stroke="#80edda" stroke-width="2.6" stroke-linejoin="round" />
+        <circle cx="449" cy="19" r="8" fill="#75e7d844" />
+        <circle cx="449" cy="19" r="4" fill="#8bf4de" />
+      </svg>
+      <div class="finding">
+        <svg class="ico gold" viewBox="0 0 24 24">
+          <path d="M12 3 1 21h22zM12 10v4m0 3v.4" />
+        </svg>
+        Personal accounts in business use<i>Review</i>
+      </div>
+    </div>
   </div>
 </section>
-
-<style>
-  .hero { background: var(--ink); color: var(--ground); }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    gap: 64px;
-    align-items: center;
-    padding-block: 96px 112px;
-  }
-  .copy { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
-  h1 { font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
-  .sub { font-size: 20px; color: var(--text-on-dark); max-width: 560px; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 16px; }
-
-  .demo {
-    margin: 0;
-    background: var(--ink-2);
-    border: 1px solid var(--ink-line);
-    border-radius: var(--radius-card);
-    padding: 28px;
-    font-family: var(--font-mono);
-    font-size: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .label { color: #8a99a8; font-size: 13px; }
-  .line { color: #e6eaee; overflow-wrap: anywhere; }
-  .rule { height: 1px; background: var(--ink-line); }
-  .note { color: var(--accent-on-dark); font-size: 13px; }
-  .tok { padding: 1px 6px; border-radius: 3px; }
-  .pii { background: var(--pii-bg); color: var(--pii-text); }
-  .masked { background: var(--masked-bg); color: var(--masked-text); }
-
-  @media (max-width: 767px) {
-    .grid { padding-block: 56px 64px; gap: 40px; }
-    h1 { font-size: 40px; }
-    .sub { font-size: 18px; }
-    .ctas .btn { width: 100%; justify-content: center; text-align: center; }
-  }
-</style>
