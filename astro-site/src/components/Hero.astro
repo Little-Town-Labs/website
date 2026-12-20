@@ -28,12 +28,16 @@ const trend =
         Do you know how your business is <span>using AI?</span>
       </h1>
       <p>{site.description}</p>
+      <p>
+        Start with an <strong>AI Discovery &amp; Risk Assessment</strong>. We review one workflow,
+        recommend safeguards and identify one improvement worth testing.
+      </p>
       <div class="actions">
-        <a class="book" href={site.bookingUrl}>
-          Book a Discovery Call
+        <a class="book" href="#assessment">
+          Explore the AI Assessment
         </a>
-        <a class="link" href="#assessment">
-          Explore the Assessment
+        <a class="link" href={site.bookingUrl}>
+          {site.bookingLabel}
         </a>
       </div>
     </div>

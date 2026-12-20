@@ -23,7 +23,7 @@ export type OfferPageContent = {
   closing: { title: string; body: string; cta: Cta };
 };
 
-const book: Cta = { label: 'Book a consult', href: site.bookingUrl };
+const book: Cta = { label: site.bookingLabel, href: site.bookingUrl };
 
 export const smallBusiness: OfferPageContent = {
   seo: {

@@ -136,6 +136,29 @@
       radial-gradient(ellipse at 85% 65%, #16455355, transparent 55%),
       var(--ink);
   }
+  .hero p + p {
+    margin-top: 16px;
+  }
+  .hero strong,
+  #assessment strong {
+    color: white;
+    font-weight: 600;
+  }
+  #assessment p + h3 {
+    margin-top: 24px;
+  }
+  #assessment ul {
+    margin: 16px 0 24px;
+    padding-left: 20px;
+    color: #c0cfdc;
+    font-size: 17px;
+  }
+  #assessment li + li {
+    margin-top: 10px;
+  }
+  #assessment li::marker {
+    color: #8fded6;
+  }
   .wave {
     position: absolute;
     inset: 0;
@@ -376,6 +399,14 @@
   .split > * {
     min-width: 0;
   }
+  @media (min-width: 1101px) and (max-height: 800px) {
+    .hero .wrap {
+      padding-block: 48px;
+    }
+    .hero h1 {
+      font-size: min(5.1vw, 64px);
+    }
+  }
   @media (max-width: 1100px) {
     .wrap {
       width: 91%;
@@ -439,6 +470,9 @@
     }
   }
   @media (max-width: 580px) {
+    .hero .book {
+      gap: 12px;
+    }
     small {
       font-size: 10.5px;
     }
