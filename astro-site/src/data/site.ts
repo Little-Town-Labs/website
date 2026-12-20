@@ -9,6 +9,7 @@ export const site = {
     'We help small and midsized businesses see where AI is being used, protect sensitive information and decide where AI can save their teams time.',
   xHandle: 'littletownlabs',
   partnerUrl: 'https://timelesstechs.com/',
+  bookingLabel: 'Book a Discovery Call',
   bookingUrl: 'https://book.littletownlabs.com/',
   email: 'hello@littletownlabs.com',
   tagline: 'AI governance and fractional data leadership for businesses handling sensitive information.',
@@ -137,7 +138,7 @@ export const about = {
 export const contact = {
   title: "Tell us what you're working on",
   body: "Send a short note and we'll reply within one business day with next steps. Prefer to pick a time? Book a 30-minute consult instead.",
-  bookingCta: { label: 'Book a consult', href: site.bookingUrl },
+  bookingCta: { label: site.bookingLabel, href: site.bookingUrl },
   phiNote: "Please don't include patient or client information in this form.",
   emailNote: 'Prefer email?',
   emailPhiNote: "Please don't email patient or client information.",
