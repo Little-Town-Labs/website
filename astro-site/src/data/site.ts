@@ -122,17 +122,22 @@ export const benchmarks = {
     'Published Philter results on the UCSF test corpus. Precision is lower by design: the tool favors catching every identifier over avoiding over-redaction. Philter has de-identified 130M+ clinical notes at UCSF.',
 };
 
+export const education = [
+  'M.S. in Information Technology, Information Security',
+  'Master of Business Administration (M.B.A.)',
+];
+
+export const certifications = [
+  'NIST AI RMF certified',
+  'SAFe 6 POPM and SSM, SAFe AI certified',
+  'Harvey certified: AI for Legal Basics and AI Analysis for Legal Workflows',
+];
+
 export const about = {
   eyebrow: 'About',
   title: 'Gary Brown, Founder',
   body: 'Gary brings more than 25 years in financial services data and analytics to Little Town Labs. He works directly with business leaders and their IT teams to decide what to approve, what to protect and how to measure results.',
-  credentials: [
-    'M.S. in Information Technology, Information Security',
-    'Master of Business Administration (M.B.A.)',
-    'NIST AI RMF certified',
-    'SAFe 6 POPM and SSM, SAFe AI certified',
-    'Harvey certified: AI for Legal Basics and AI Analysis for Legal Workflows',
-  ],
+  credentials: [...education, ...certifications],
 };
 
 export const contact = {
@@ -152,6 +157,7 @@ export const footer = {
     { label: 'Agent memory', href: '/agent-memory' },
     { label: 'Healthcare', href: '/healthcare' },
     { label: 'Legal', href: '/legal' },
+    { label: 'Credentials & Experience', href: '/credentials/' },
     { label: 'Contact', href: '/contact' },
     { label: 'Privacy', href: '/privacy' },
   ],
